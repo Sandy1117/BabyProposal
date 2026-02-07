@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom right, #ffd1dc, #ffe4f2); /* */
+            display: flex;
+            justify-content: center;
+            align-items: center; /* */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); /* */
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #ff4d6d;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes {
+            background: #ff4d6d; /* */
+            color: white;
+        }
+
+        #no {
+            background: #999; /* */
+            color: white;
+            position: relative; /* Changed from absolute to start in place */
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float 6s linear infinite; /* */
+            z-index: 1;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; } /* */
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="question">Will you be my FOREVER? ❤️</h1>
+    <div class="btn-group">
+        <button id="yes" onclick="sayYes()">Yes ❤️</button>
+        <button id="no" onmouseover="moveNo()">No</button>
+    </div>
+</div>
+
+<script>
+    function sayYes() {
+        //
+        document.querySelector('.container').innerHTML = `
+            <h1 style='font-size:40px;'>You just made me the happiest person alive! 💍❤️</h1>
+            <p style='font-size: 20px;'>I can't wait for our forever.</p>
+        `;
+        document.body.style.background = "#ff4d6d";
+        document.querySelectorAll('.heart').forEach(h => h.style.color = "white");
+    }
+
+    function moveNo() {
+        const no = document.getElementById("no");
+        // Ensure the button moves within the screen bounds
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math
